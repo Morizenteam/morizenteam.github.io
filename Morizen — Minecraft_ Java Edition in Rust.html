@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morizen — Minecraft: Java Edition in Rust</title>
+<meta name="claude:search" content="A bilingual English and Arabic home page for Morizen, an unofficial Rust rewrite of Minecraft: Java Edition 26.3 forked from Horizon. Visitors find downloads for Windows, Linux and Android, requirements, setup steps, mods, troubleshooting, command-line help and how to contribute. Dark page with a gold accent, like a game project's landing and docs site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Plan: Morizen brand — near-black tile, warm neutrals, gold rule. Bilingual via [lang] spans; Arabic flips to RTL. */
+:root{--bg:#0f0d0a;--panel:#18160f;--line:#2b281f;--text:#f5f3ea;--muted:#a8a293;--gold:#ffd21e;--gold-ink:#1a1500;--code:#211e15}
+@media (prefers-color-scheme:light){:root{--bg:#f7f5ee;--panel:#fffdf6;--line:#e2ddcc;--text:#16140d;--muted:#5f5a4c;--gold:#e0b400;--gold-ink:#1a1500;--code:#efebdd}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 "Space Grotesk","IBM Plex Sans Arabic",system-ui,sans-serif}
+[data-lang=ar] body{font-family:"IBM Plex Sans Arabic","Space Grotesk",system-ui,sans-serif}
+[data-lang=en] [lang=ar],[data-lang=ar] [lang=en]:not(html){display:none!important}
+a{color:var(--gold)}code,pre{font-family:"JetBrains Mono",monospace;font-size:.88em}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+section{padding:64px 0;border-top:1px solid var(--line)}h2{font-size:1.9rem;margin:0 0 8px;line-height:1.2}h2+p.lead{color:var(--muted);margin:0 0 28px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:18px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.15rem;color:var(--text);text-decoration:none}
+.brand svg{width:30px;height:30px}
+.links{display:flex;gap:16px;margin-inline-start:auto;overflow-x:auto;scrollbar-width:none}
+.links a{color:var(--muted);text-decoration:none;font-size:.93rem;white-space:nowrap}.links a:hover{color:var(--text)}
+.lang{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:8px;padding:6px 12px;font:inherit;font-size:.9rem;cursor:pointer;white-space:nowrap}
+@media (max-width:760px){.links{display:none}.lang{margin-inline-start:auto}}
+</style>
+<nav class="nav"><div class="wrap">
+  <a class="brand" href="#top"><svg viewBox="0 0 16 16" aria-hidden="true"><clipPath id="t1"><rect width="16" height="16" rx="3.5"/></clipPath><g clip-path="url(#t1)"><rect width="16" height="16" fill="#0f0d0a"/><g fill="#f5f3ea"><rect x="4" y="3" width="2" height="4"/><rect x="10" y="3" width="2" height="4"/></g><g fill="#a8a293" opacity=".5"><rect x="4" y="8" width="2" height="4"/><rect x="10" y="8" width="2" height="4"/></g><rect y="7" width="16" height="1" fill="#ffd21e"/></g></svg>Morizen</a>
+  <div class="links">
+    <a href="#download"><span lang="en">Download</span><span lang="ar">التحميل</span></a>
+    <a href="#requirements"><span lang="en">Requirements</span><span lang="ar">المتطلبات</span></a>
+    <a href="#start"><span lang="en">Get started</span><span lang="ar">البداية</span></a>
+    <a href="#mods"><span lang="en">Mods</span><span lang="ar">المودات</span></a>
+    <a href="#help"><span lang="en">Help</span><span lang="ar">المساعدة</span></a>
+    <a href="#contribute"><span lang="en">Contribute</span><span lang="ar">ساهم</span></a>
+  </div>
+  <button class="lang" id="langBtn" type="button"><span lang="en">العربية</span><span lang="ar">English</span></button>
+</div></nav>
+
+<style>
+.hero{padding:88px 0 72px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset-inline:0;top:50%;height:6px;background:var(--gold);opacity:.9}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}
+.hero-card{background:var(--bg);padding:0 8px}
+.tag{display:inline-block;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:3px 12px;margin-bottom:18px;background:var(--bg)}
+h1{font-size:clamp(2.4rem,6vw,4rem);line-height:1.05;margin:0 0 16px}
+h1 em{font-style:normal;color:var(--gold)}
+.hero p{color:var(--muted);font-size:1.12rem;margin:0 0 28px;max-width:34em}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:10px;font-weight:700;text-decoration:none;border:1px solid var(--line);color:var(--text);background:var(--panel)}
+.btn.primary{background:var(--gold);color:var(--gold-ink);border-color:var(--gold)}
+.btn:hover{filter:brightness(1.08)}
+.logo-big{justify-self:center;width:min(300px,70vw);aspect-ratio:1;filter:drop-shadow(0 24px 48px rgba(0,0,0,.45))}
+@media (max-width:760px){.hero .wrap{grid-template-columns:1fr}.logo-big{grid-row:1;width:150px}.hero::before{top:118px}}
+</style>
+<header class="hero" id="top"><div class="wrap">
+  <div class="hero-card">
+    <span class="tag"><span lang="en">Unofficial · Open source · MIT</span><span lang="ar">غير رسمي · مفتوح المصدر · MIT</span></span>
+    <h1><span lang="en">Minecraft: Java Edition, <em>rewritten in Rust.</em></span><span lang="ar">ماينكرافت جافا، <em>مكتوبة من جديد بـ Rust.</em></span></h1>
+    <p><span lang="en">Morizen is a fork of Horizon: a native client and dedicated server for Java Edition 26.3, with its own launcher, offline play, Android support and mods.</span><span lang="ar">Morizen نسخة (fork) من مشروع Horizon: لعبة وسيرفر بيشتغلوا native لماينكرافت جافا 26.3، ومعاهم لانشر خاص، ولعب أوفلاين، ودعم أندرويد، ومودات.</span></p>
+    <div class="btns">
+      <a class="btn primary" href="https://github.com/its-Kobi/Morizen/releases/tag/release-launcher">⬇ <span lang="en">Download the launcher</span><span lang="ar">حمّل اللانشر</span></a>
+      <a class="btn" href="https://github.com/its-Kobi/Morizen"><span lang="en">Source on GitHub</span><span lang="ar">الكود على GitHub</span></a>
+    </div>
+  </div>
+  <svg class="logo-big" viewBox="0 0 16 16" role="img" aria-label="Morizen logo"><clipPath id="t2"><rect width="16" height="16" rx="3.5"/></clipPath><g clip-path="url(#t2)"><rect width="16" height="16" fill="#0f0d0a"/><g fill="#f5f3ea"><rect x="4" y="3" width="2" height="4"/><rect x="10" y="3" width="2" height="4"/></g><g fill="#a8a293" opacity=".5"><rect x="4" y="8" width="2" height="4"/><rect x="10" y="8" width="2" height="4"/></g><rect y="7" width="16" height="1" fill="#ffd21e"/></g></svg>
+</div></header>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+.card h3{margin:0 0 6px;font-size:1.1rem}.card p{margin:0;color:var(--muted);font-size:.95rem}
+.ico{width:38px;height:38px;border-radius:9px;background:var(--code);display:grid;place-items:center;font-size:1.2rem;margin-bottom:12px;border:1px solid var(--line)}
+</style>
+<section id="about"><div class="wrap">
+  <h2><span lang="en">What is Morizen?</span><span lang="ar">يعني إيه Morizen؟</span></h2>
+  <p class="lead"><span lang="en">The engine is Horizon's: it reads the same worlds, follows the same rules and generates the same terrain as the Java game, checked against it by more than 300 harnesses. Morizen gives it its own name, look and features.</span><span lang="ar">المحرك بتاع Horizon: بيقرا نفس العوالم، وبيمشي على نفس القواعد، وبيولّد نفس الأرض زي لعبة الجافا بالظبط، ومتراجع عليها بأكتر من 300 اختبار. وMorizen بيدّيه اسمه وشكله ومميزاته الخاصة.</span></p>
+  <div class="grid">
+    <div class="card"><div class="ico">🚀</div><h3><span lang="en">Its own launcher</span><span lang="ar">لانشر خاص</span></h3><p><span lang="en">Installs versions, manages instances and servers, and updates itself.</span><span lang="ar">بينزّل النسخ، وبيدير الـ instances والسيرفرات، وبيحدّث نفسه بنفسه.</span></p></div>
+    <div class="card"><div class="ico">📴</div><h3><span lang="en">Offline play</span><span lang="ar">لعب أوفلاين</span></h3><p><span lang="en">Play with an offline name, skin and cape, no Microsoft sign-in required.</span><span lang="ar">العب باسم أوفلاين وسكن وكيب، من غير ما تسجّل دخول بحساب مايكروسوفت.</span></p></div>
+    <div class="card"><div class="ico">📱</div><h3><span lang="en">Android</span><span lang="ar">أندرويد</span></h3><p><span lang="en">Touch layout and a first-launch preset so a phone starts playable.</span><span lang="ar">تحكم باللمس، وإعدادات أول تشغيل مظبوطة عشان اللعبة تشتغل على الموبايل على طول.</span></p></div>
+    <div class="card"><div class="ico">🧩</div><h3><span lang="en">Mods</span><span lang="ar">مودات</span></h3><p><span lang="en">Content mods, experimental native mods, and Morinume, Morizen's own mods menu.</span><span lang="ar">مودات محتوى، ومودات native تجريبية، وMorinume، قايمة المودات الخاصة بـ Morizen.</span></p></div>
+  </div>
+</div></section>
+
+<style>
+.dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.dl a{display:block;text-decoration:none;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;transition:border-color .15s}
+.dl a:hover{border-color:var(--gold)}
+.dl b{display:block;font-size:1.1rem;margin-bottom:4px}.dl small{color:var(--muted);display:block}
+.dl code{display:block;margin-top:10px;color:var(--gold);word-break:break-all}
+.note{margin-top:18px;padding:14px 18px;border-inline-start:3px solid var(--gold);background:var(--panel);border-radius:8px;color:var(--muted);font-size:.95rem}
+</style>
+<section id="download"><div class="wrap">
+  <h2><span lang="en">Download</span><span lang="ar">التحميل</span></h2>
+  <p class="lead"><span lang="en">Each archive contains only the launcher. The launcher then installs the game for you.</span><span lang="ar">كل ملف فيه اللانشر بس، واللانشر هو اللي بينزّل لك اللعبة بعد كده.</span></p>
+  <div class="dl">
+    <a href="https://github.com/its-Kobi/Morizen/releases/tag/release-launcher"><b>🪟 Windows 64-bit</b><small><span lang="en">Most PCs</span><span lang="ar">أغلب الأجهزة</span></small><code>morizen-launcher-windows-x64.zip</code></a>
+    <a href="https://github.com/its-Kobi/Morizen/releases/tag/release-launcher"><b>🪟 Windows 32-bit</b><small><span lang="en">Older PCs and tablets</span><span lang="ar">الأجهزة والتابلت القديمة</span></small><code>morizen-launcher-windows-x86.zip</code></a>
+    <a href="https://github.com/its-Kobi/Morizen/releases/tag/release-launcher"><b>🐧 Linux x64</b><small><span lang="en">Desktop Linux</span><span lang="ar">لينكس للكمبيوتر</span></small><code>morizen-launcher-linux-x86_64.tar.gz</code></a>
+    <a href="https://github.com/its-Kobi/Morizen/releases"><b>🤖 Android</b><small><span lang="en">arm64, or armv7 for older phones</span><span lang="ar">arm64، أو armv7 للموبايلات القديمة</span></small><code>morizen-android-arm64.apk</code></a>
+  </div>
+  <div class="note"><span lang="en">Not sure which Windows you have? Open <b>Settings → System → About</b> and look at <b>System type</b>. Android builds are attached to the numbered releases (<code>v…</code>) on the releases page.</span><span lang="ar">مش عارف ويندوز عندك 64 ولا 32؟ افتح <b>الإعدادات ← النظام ← حول (About)</b> وبص على <b>نوع النظام (System type)</b>. ونسخ الأندرويد موجودة في الـ releases اللي برقم (<code>v…</code>) في صفحة الـ Releases.</span></div>
+</div></section>
+
+<style>
+.req{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.req th,.req td{padding:14px 18px;text-align:start;border-bottom:1px solid var(--line);vertical-align:top}
+.req tr:last-child td{border-bottom:0}.req th{color:var(--muted);font-weight:500;font-size:.85rem;text-transform:uppercase;letter-spacing:.06em;background:var(--code)}
+.req td:first-child{font-weight:700;white-space:nowrap}
+.scroll{overflow-x:auto}
+</style>
+<section id="requirements"><div class="wrap">
+  <h2><span lang="en">Requirements</span><span lang="ar">المتطلبات</span></h2>
+  <p class="lead"><span lang="en">The launcher runs on most computers. The game itself needs a modern graphics API.</span><span lang="ar">اللانشر بيشتغل على أغلب الأجهزة، لكن اللعبة نفسها محتاجة كارت شاشة بيدعم تقنيات رسوم حديثة.</span></p>
+  <div class="scroll"><table class="req">
+    <tr><th><span lang="en">Platform</span><span lang="ar">النظام</span></th><th><span lang="en">Graphics for the game</span><span lang="ar">الرسوم المطلوبة للعبة</span></th></tr>
+    <tr><td>Windows</td><td><span lang="en">A GPU and driver with DirectX 12 or Vulkan</span><span lang="ar">كارت شاشة وتعريف بيدعموا DirectX 12 أو Vulkan</span></td></tr>
+    <tr><td>Linux</td><td><span lang="en">A GPU and driver with Vulkan</span><span lang="ar">كارت شاشة وتعريف بيدعموا Vulkan</span></td></tr>
+    <tr><td>Android</td><td><span lang="en">Android 10 or newer (arm64 or armv7)</span><span lang="ar">أندرويد 10 أو أحدث (arm64 أو armv7)</span></td></tr>
+    <tr><td><span lang="en">Game files</span><span lang="ar">ملفات اللعبة</span></td><td><span lang="en">Your own legally obtained copy of Minecraft: Java Edition 26.3. Morizen contains no Minecraft code, assets or data.</span><span lang="ar">نسختك الأصلية القانونية من ماينكرافت جافا 26.3. Morizen مفيهوش أي كود أو ملفات أو بيانات من ماينكرافت.</span></td></tr>
+  </table></div>
+  <div class="note"><span lang="en">Very old hardware (for example Core 2–era PCs with integrated graphics) usually lacks DirectX 12 / Vulkan: the launcher will open and its command line works, but the game won't start.</span><span lang="ar">الأجهزة القديمة جداً (زي أجهزة Core 2 بكارت مدمج) غالباً مش بتدعم DirectX 12 أو Vulkan: اللانشر هيفتح وأوامره هتشتغل، لكن اللعبة نفسها مش هتشتغل.</span></div>
+</div></section>
+
+<style>
+.tabs{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.tabs button{font:inherit;border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:8px 16px;border-radius:99px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--gold);color:var(--gold-ink);border-color:var(--gold);font-weight:700}
+.steps{list-style:none;padding:0;margin:0;counter-reset:s;display:grid;gap:12px}
+.steps li{counter-increment:s;position:relative;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px 16px 62px}
+[data-lang=ar] .steps li{padding:16px 62px 16px 18px}
+.steps li::before{content:counter(s);position:absolute;inset-inline-start:16px;top:14px;width:30px;height:30px;border-radius:8px;background:var(--gold);color:var(--gold-ink);font-weight:700;display:grid;place-items:center}
+.panel[hidden]{display:none}
+h3.sub{margin:34px 0 12px;font-size:1.2rem}
+</style>
+<section id="start"><div class="wrap">
+  <h2><span lang="en">Get started</span><span lang="ar">ابدأ</span></h2>
+  <p class="lead"><span lang="en">Pick your system.</span><span lang="ar">اختار نظامك.</span></p>
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-tab="win">Windows</button>
+    <button role="tab" aria-selected="false" data-tab="lin">Linux</button>
+    <button role="tab" aria-selected="false" data-tab="and">Android</button>
+  </div>
+  <div class="panel" id="p-win"><ol class="steps">
+    <li><span lang="en">Download <code>morizen-launcher-windows-x64.zip</code> (or <code>x86</code> for 32-bit).</span><span lang="ar">نزّل <code>morizen-launcher-windows-x64.zip</code> (أو <code>x86</code> لو ويندوز 32-bit).</span></li>
+    <li><span lang="en">Right-click the archive → <b>Extract All</b>.</span><span lang="ar">كليك يمين على الملف ← <b>Extract All</b> (فك الضغط).</span></li>
+    <li><span lang="en">Open the folder and start <code>horizon-launcher.exe</code>.</span><span lang="ar">افتح الفولدر وشغّل <code>horizon-launcher.exe</code>.</span></li>
+    <li><span lang="en">Go to <b>Versions</b>, install the latest one, then press <b>Play</b>.</span><span lang="ar">روح لتبويب <b>Versions</b>، نزّل آخر نسخة، واضغط <b>Play</b>.</span></li>
+  </ol></div>
+  <div class="panel" id="p-lin" hidden><ol class="steps">
+    <li><span lang="en">Download <code>morizen-launcher-linux-x86_64.tar.gz</code>.</span><span lang="ar">نزّل <code>morizen-launcher-linux-x86_64.tar.gz</code>.</span></li>
+    <li><span lang="en">Unpack it: <code>tar xzf morizen-launcher-linux-x86_64.tar.gz</code></span><span lang="ar">فك الضغط: <code>tar xzf morizen-launcher-linux-x86_64.tar.gz</code></span></li>
+    <li><span lang="en">Start it: <code>./horizon-launcher</code>. It adds itself to the applications menu.</span><span lang="ar">شغّله: <code>./horizon-launcher</code>، وهيضيف نفسه لقايمة البرامج.</span></li>
+    <li><span lang="en">Go to <b>Versions</b>, install the latest one, then press <b>Play</b>.</span><span lang="ar">روح لتبويب <b>Versions</b>، نزّل آخر نسخة، واضغط <b>Play</b>.</span></li>
+  </ol></div>
+  <div class="panel" id="p-and" hidden><ol class="steps">
+    <li><span lang="en">Download the <code>.apk</code> for your phone from the latest numbered release (<code>arm64</code> for most phones, <code>armv7</code> for older 32-bit ones).</span><span lang="ar">نزّل ملف <code>.apk</code> المناسب لموبايلك من آخر release برقم (<code>arm64</code> لأغلب الموبايلات، و<code>armv7</code> للموبايلات القديمة 32-bit).</span></li>
+    <li><span lang="en">Open it and allow installing from this source when Android asks.</span><span lang="ar">افتحه، ولما أندرويد يسألك، اسمح بالتثبيت من المصدر ده.</span></li>
+    <li><span lang="en">On first launch the app downloads Minecraft 26.3 from Mojang on the device.</span><span lang="ar">أول ما تفتحه، التطبيق بينزّل ماينكرافت 26.3 من Mojang على الموبايل نفسه.</span></li>
+  </ol></div>
+
+  <h3 class="sub"><span lang="en">Where do the Minecraft files come from?</span><span lang="ar">ملفات ماينكرافت بتيجي منين؟</span></h3>
+  <div class="grid">
+    <div class="card"><h3><span lang="en">Option A: sign in</span><span lang="ar">الطريقة الأولى: سجّل دخول</span></h3><p><span lang="en">Sign in under Settings → Accounts with a Microsoft account that owns Java Edition (you enter a code at microsoft.com/link). The launcher downloads 26.3 straight from Mojang.</span><span lang="ar">سجّل دخول من Settings ← Accounts بحساب مايكروسوفت شاري جافا (هتكتب كود في موقع microsoft.com/link). واللانشر هينزّل 26.3 من Mojang مباشرة.</span></p></div>
+    <div class="card"><h3><span lang="en">Option B: your own install</span><span lang="ar">الطريقة التانية: نسختك المتثبتة</span></h3><p><span lang="en">Install Java Edition with the official launcher and play 26.3 once. Morizen imports the game files from that install.</span><span lang="ar">ثبّت جافا من اللانشر الرسمي، والعب 26.3 مرة واحدة. Morizen هياخد ملفات اللعبة من النسخة دي.</span></p></div>
+    <div class="card"><h3><span lang="en">Accounts are optional</span><span lang="ar">الحساب مش إجباري</span></h3><p><span lang="en">After that, offline names play single player, LAN and offline-mode servers. An account is needed only for online servers like Hypixel.</span><span lang="ar">بعد كده تقدر تلعب باسم أوفلاين: سينجل بلاير، وLAN، والسيرفرات الأوفلاين. الحساب محتاجه بس للسيرفرات الأونلاين زي Hypixel.</span></p></div>
+  </div>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media (max-width:760px){.two{grid-template-columns:1fr}}
+.pill{display:inline-block;font-size:.72rem;padding:2px 9px;border-radius:99px;background:var(--code);border:1px solid var(--line);color:var(--muted);margin-inline-start:6px;vertical-align:middle}
+</style>
+<section id="mods"><div class="wrap">
+  <h2><span lang="en">Mods</span><span lang="ar">المودات</span></h2>
+  <p class="lead"><span lang="en">Morizen follows Horizon's move away from WebAssembly code mods.</span><span lang="ar">Morizen ماشي ورا Horizon في إنه بطّل يستخدم مودات الكود بتاعة WebAssembly.</span></p>
+  <div class="grid">
+    <div class="card"><h3><span lang="en">Content mods</span><span lang="ar">مودات المحتوى</span> <code>.hmod</code></h3><p><span lang="en">Data and assets, no code. They load with the resources. The launcher's Mods page installs reviewed projects from the catalogue.</span><span lang="ar">بيانات وملفات (زي البلوكات والصور) من غير كود، وبتتحمّل مع ملفات اللعبة. وصفحة Mods في اللانشر بتنزّل المشاريع المراجَعة من الكتالوج.</span></p></div>
+    <div class="card"><h3><span lang="en">Native mods</span><span lang="ar">مودات Native</span><span class="pill"><span lang="en">experimental</span><span lang="ar">تجريبي</span></span></h3><p><span lang="en">Mixin bundles that patch the game's source before it is compiled. Turn them on in Settings › Game › Native mods. They run with your rights: install only ones you trust.</span><span lang="ar">حزم بتعدّل كود اللعبة قبل ما يتبني. بتتفعّل من Settings › Game › Native mods. وبتشتغل بنفس صلاحياتك على الجهاز، فمتنزّلش غير اللي واثق فيه.</span></p></div>
+    <div class="card"><h3>Morinume<span class="pill"><span lang="en">in development</span><span lang="ar">تحت التطوير</span></span></h3><p><span lang="en">Morizen's own mods menu: one grid of cards for every mod, its options and its on/off switch, per profile.</span><span lang="ar">قايمة المودات الخاصة بـ Morizen: شبكة كروت لكل مود، فيها إعداداته وزرار تشغيل وإيقاف، لكل بروفايل.</span></p><p style="margin-top:10px"><a href="https://github.com/its-Kobi/Morizen-Mods">its-Kobi/Morizen-Mods →</a></p></div>
+  </div>
+  <div class="note"><span lang="en">An old WebAssembly code mod shows as <code>ON (Stopped) — needs a native port</code> and does not run. Making a mod? Read <a href="https://github.com/its-Kobi/Morizen/blob/main/docs/native-mods.md">docs/native-mods.md</a>.</span><span lang="ar">مود WebAssembly قديم هيظهر مكتوب جنبه <code>ON (Stopped) — needs a native port</code> ومش هيشتغل. عايز تعمل مود؟ اقرا <a href="https://github.com/its-Kobi/Morizen/blob/main/docs/native-mods.md">docs/native-mods.md</a>.</span></div>
+</div></section>
+
+<style>
+details{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
+summary{cursor:pointer;padding:16px 18px;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";color:var(--gold);font-size:1.3rem;line-height:1}
+details[open] summary::after{content:"−"}
+details .a{padding:0 18px 16px;color:var(--muted)}
+</style>
+<section id="help"><div class="wrap">
+  <h2><span lang="en">Troubleshooting &amp; FAQ</span><span lang="ar">حل المشاكل والأسئلة الشائعة</span></h2>
+  <p class="lead"><span lang="en">The common problems, and what to do.</span><span lang="ar">المشاكل المشهورة، وتعمل فيها إيه.</span></p>
+  <details><summary><span lang="en">The Versions tab is empty or shows a download error</span><span lang="ar">تبويب Versions فاضي أو بيطلع إيرور تحميل</span></summary><div class="a"><span lang="en">Older launchers looked for game releases in a repository that was deleted. Download the launcher again from the Download section: the current one fixes it.</span><span lang="ar">اللانشرات القديمة كانت بتدوّر على نسخ اللعبة في مكان اتمسح. نزّل اللانشر تاني من قسم التحميل، النسخة الحالية متصلّحة.</span></div></details>
+  <details><summary><span lang="en">The launcher opens but the game doesn't start</span><span lang="ar">اللانشر بيفتح بس اللعبة مش بتشتغل</span></summary><div class="a"><span lang="en">Update your graphics driver. The game needs DirectX 12 or Vulkan on Windows, and Vulkan on Linux. Very old GPUs can't run it.</span><span lang="ar">حدّث تعريف كارت الشاشة. اللعبة محتاجة DirectX 12 أو Vulkan على ويندوز، وVulkan على لينكس. وكروت الشاشة القديمة جداً مش هتشغّلها.</span></div></details>
+  <details><summary><span lang="en">The game has no sound</span><span lang="ar">اللعبة مفيهاش صوت</span></summary><div class="a"><span lang="en">Sounds are copied from your official Minecraft launcher's asset store. If that install has none, the game stays silent: play 26.3 once in the official launcher, then prepare again.</span><span lang="ar">الأصوات بتتنسخ من ملفات اللانشر الرسمي بتاع ماينكرافت. لو النسخة دي مفيهاش أصوات، اللعبة هتفضل ساكتة: العب 26.3 مرة في اللانشر الرسمي وبعدين حضّر اللعبة تاني.</span></div></details>
+  <details><summary><span lang="en">Do I need to buy Minecraft?</span><span lang="ar">لازم أشتري ماينكرافت؟</span></summary><div class="a"><span lang="en">Yes. Morizen needs your own legally obtained copy of Java Edition 26.3, either downloaded with an account that owns it or imported from your official install.</span><span lang="ar">أيوه. Morizen محتاج نسختك الأصلية من جافا 26.3، يا إما تتحمّل بحساب شاري اللعبة، يا إما تتاخد من نسختك المتثبتة من اللانشر الرسمي.</span></div></details>
+  <details><summary><span lang="en">Can I join Hypixel or other online servers?</span><span lang="ar">أقدر أدخل Hypixel أو سيرفرات أونلاين تانية؟</span></summary><div class="a"><span lang="en">Yes, with a signed-in Microsoft account that owns the game. Offline names only work in single player, LAN and offline-mode servers.</span><span lang="ar">أيوه، بحساب مايكروسوفت شاري اللعبة ومتسجّل دخول. الأسماء الأوفلاين بتشتغل بس في السينجل بلاير والـ LAN والسيرفرات الأوفلاين.</span></div></details>
+  <details><summary><span lang="en">Is it safe? Where do updates come from?</span><span lang="ar">هو آمن؟ والتحديثات بتيجي منين؟</span></summary><div class="a"><span lang="en">Launcher updates come only from its-Kobi/Morizen releases, which are signed (<code>SHA256SUMS.sig</code>). Microsoft sign-in tokens live in your system keychain, never in a file. Native mods are real code: install only ones you trust.</span><span lang="ar">تحديثات اللانشر بتيجي بس من الـ releases بتاعة its-Kobi/Morizen، ودي متوقّعة (<code>SHA256SUMS.sig</code>). وبيانات دخول حساب مايكروسوفت بتتحفظ في خزنة كلمات السر بتاعة النظام، مش في ملف. ومودات الـ native كود حقيقي، فمتنزّلش غير اللي واثق فيه.</span></div></details>
+  <details><summary><span lang="en">Something else went wrong</span><span lang="ar">حصلت مشكلة تانية</span></summary><div class="a"><span lang="en">Open an issue with a screenshot and the log (the launcher's Console → Share log removes your names from it): <a href="https://github.com/its-Kobi/Morizen/issues">github.com/its-Kobi/Morizen/issues</a>.</span><span lang="ar">افتح Issue وحط فيها صورة والـ log (من Console في اللانشر ← Share log، وده بيشيل أساميك منه): <a href="https://github.com/its-Kobi/Morizen/issues">github.com/its-Kobi/Morizen/issues</a>.</span></div></details>
+</div></section>
+
+<style>
+.cli{background:var(--code);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.cli-row{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}.cli-row:last-child{border-bottom:0}
+.cli-row code{flex:1;color:var(--text);direction:ltr;text-align:left;overflow-x:auto;white-space:nowrap}
+.cli-row span.d{color:var(--muted);font-size:.88rem;flex:1}
+.copy{font:inherit;font-size:.8rem;border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:6px;padding:4px 10px;cursor:pointer}
+@media (max-width:760px){.cli-row{flex-wrap:wrap}.cli-row span.d{flex-basis:100%;order:3}}
+</style>
+<section id="cli"><div class="wrap">
+  <h2><span lang="en">Command line</span><span lang="ar">سطر الأوامر</span></h2>
+  <p class="lead"><span lang="en">The launcher also works from a terminal, with no graphics needed. Useful on old PCs or for testing downloads. On Windows use <code>horizon-launcher.exe</code>.</span><span lang="ar">اللانشر بيشتغل كمان من الـ terminal ومن غير أي رسوم، ودي حاجة مفيدة للأجهزة القديمة أو لتجربة التحميل. على ويندوز اكتب <code>horizon-launcher.exe</code>.</span></p>
+  <div class="cli">
+    <div class="cli-row"><code>horizon-launcher versions</code><span class="d"><span lang="en">List Morizen releases</span><span lang="ar">اعرض نسخ Morizen</span></span><button class="copy" type="button">Copy</button></div>
+    <div class="cli-row"><code>horizon-launcher install latest</code><span class="d"><span lang="en">Install the newest version</span><span lang="ar">نزّل أحدث نسخة</span></span><button class="copy" type="button">Copy</button></div>
+    <div class="cli-row"><code>horizon-launcher account offline</code><span class="d"><span lang="en">Play without an account</span><span lang="ar">العب من غير حساب</span></span><button class="copy" type="button">Copy</button></div>
+    <div class="cli-row"><code>horizon-launcher play</code><span class="d"><span lang="en">Start the game</span><span lang="ar">شغّل اللعبة</span></span><button class="copy" type="button">Copy</button></div>
+    <div class="cli-row"><code>horizon-launcher update</code><span class="d"><span lang="en">Look for a newer launcher</span><span lang="ar">دوّر على لانشر أحدث</span></span><button class="copy" type="button">Copy</button></div>
+    <div class="cli-row"><code>horizon-launcher --help</code><span class="d"><span lang="en">Every command</span><span lang="ar">كل الأوامر</span></span><button class="copy" type="button">Copy</button></div>
+  </div>
+  <div class="note"><span lang="en">Full reference: <a href="https://github.com/its-Kobi/Morizen/blob/main/docs/launcher-commands.md">docs/launcher-commands.md</a></span><span lang="ar">كل الأوامر بالتفصيل: <a href="https://github.com/its-Kobi/Morizen/blob/main/docs/launcher-commands.md">docs/launcher-commands.md</a></span></div>
+</div></section>
+
+<section id="contribute"><div class="wrap">
+  <h2><span lang="en">Contribute</span><span lang="ar">ساهم في المشروع</span></h2>
+  <p class="lead"><span lang="en">You don't need to be a programmer: reporting bugs, testing releases and fixing docs all help.</span><span lang="ar">مش لازم تكون مبرمج: إنك تبلّغ عن مشكلة، أو تجرّب النسخ الجديدة، أو تصلّح التوثيق، كل ده بيساعد.</span></p>
+  <div class="two">
+    <div class="card"><h3><span lang="en">Your first pull request</span><span lang="ar">أول Pull Request ليك</span></h3><ol class="steps" style="margin-top:12px">
+      <li><span lang="en">Open a file on GitHub and click the ✏️ pencil. GitHub forks the project for you.</span><span lang="ar">افتح ملف على GitHub واضغط القلم ✏️، وGitHub هيعمل fork للمشروع لوحده.</span></li>
+      <li><span lang="en">Make your change and press <b>Commit changes</b> → <b>Propose changes</b>.</span><span lang="ar">اعمل التعديل واضغط <b>Commit changes</b> ← <b>Propose changes</b>.</span></li>
+      <li><span lang="en">Press <b>Create pull request</b> and explain what you changed and why.</span><span lang="ar">اضغط <b>Create pull request</b> واشرح عدّلت إيه وليه.</span></li>
+    </ol></div>
+    <div class="card"><h3><span lang="en">Useful links</span><span lang="ar">لينكات مفيدة</span></h3><p style="display:grid;gap:8px;margin-top:12px">
+      <a href="https://github.com/its-Kobi/Morizen/blob/main/CONTRIBUTING.md">CONTRIBUTING.md — <span lang="en">how changes are made and checked</span><span lang="ar">إزاي التعديلات بتتعمل وتتراجع</span></a>
+      <a href="https://github.com/its-Kobi/Morizen/blob/main/AGENTS.md">AGENTS.md — <span lang="en">map of the code</span><span lang="ar">خريطة الكود</span></a>
+      <a href="https://github.com/its-Kobi/Morizen/blob/main/docs/README.md">docs/ — <span lang="en">developer documentation</span><span lang="ar">توثيق المطورين</span></a>
+      <a href="https://github.com/its-Kobi/Morizen/issues">Issues — <span lang="en">report a problem</span><span lang="ar">بلّغ عن مشكلة</span></a>
+      <a href="https://github.com/its-Kobi/Morizen-Mods">Morizen-Mods — <span lang="en">Morinume and mods</span><span lang="ar">Morinume والمودات</span></a>
+    </p></div>
+  </div>
+  <h3 class="sub"><span lang="en">Build from source</span><span lang="ar">ابنيه من الكود</span></h3>
+  <p style="color:var(--muted);margin-top:0"><span lang="en">Needs Rust 1.90+, Python 3.10+, JDK 25, and on Linux <code>libasound2-dev libudev-dev</code>.</span><span lang="ar">محتاج Rust 1.90 أو أحدث، وPython 3.10 أو أحدث، وJDK 25، وعلى لينكس <code>libasound2-dev libudev-dev</code>.</span></p>
+  <div class="cli">
+    <div class="cli-row"><code>cargo run --release -p horizon-prepare -- --prepare --server-jar ~/Downloads/server.jar</code><button class="copy" type="button">Copy</button></div>
+    <div class="cli-row"><code>cargo run --release -p horizon-client</code><button class="copy" type="button">Copy</button></div>
+    <div class="cli-row"><code>cd launcher &amp;&amp; cargo run --release</code><button class="copy" type="button">Copy</button></div>
+  </div>
+</div></section>
+
+<style>
+footer{border-top:1px solid var(--line);padding:40px 0 56px;color:var(--muted);font-size:.88rem}
+footer p{margin:0 0 10px;max-width:60em}
+</style>
+<footer><div class="wrap">
+  <p><span lang="en">Morizen is a fork of <a href="https://github.com/horizon-rust/horizon">Horizon</a>, made by Ludovic Marie (@ludovic111) and its contributors. The engine, the harnesses and much of the documentation are theirs. Morizen's original work is under the MIT licence.</span><span lang="ar">Morizen نسخة (fork) من <a href="https://github.com/horizon-rust/horizon">Horizon</a>، اللي عمله Ludovic Marie (@ludovic111) والمساهمين معاه. المحرك والاختبارات وأغلب التوثيق شغلهم هما. والشغل الأصلي بتاع Morizen تحت رخصة MIT.</span></p>
+  <p><span lang="en">Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft, and not made or endorsed by the Horizon project. Minecraft is a trademark of Mojang Synergies AB.</span><span lang="ar">مش منتج رسمي من ماينكرافت، ومش معتمد من Mojang أو Microsoft ولا تبعهم، ومش معمول أو معتمد من مشروع Horizon. Minecraft علامة تجارية لـ Mojang Synergies AB.</span></p>
+</div></footer>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  function setLang(l){root.dataset.lang=l;root.lang=l;root.dir=l==='ar'?'rtl':'ltr';try{localStorage.setItem('morizen-lang',l)}catch(e){}}
+  var saved=null;try{saved=localStorage.getItem('morizen-lang')}catch(e){}
+  setLang(saved||((navigator.language||'').indexOf('ar')===0?'ar':'en'));
+  document.getElementById('langBtn').addEventListener('click',function(){setLang(root.dataset.lang==='ar'?'en':'ar')});
+  var tabs=document.querySelectorAll('[data-tab]');
+  tabs.forEach(function(t){t.addEventListener('click',function(){
+    tabs.forEach(function(o){o.setAttribute('aria-selected',o===t);document.getElementById('p-'+o.dataset.tab).hidden=o!==t});
+  })});
+  document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+    var txt=b.parentNode.querySelector('code').textContent;
+    var done=function(){b.textContent='✓';setTimeout(function(){b.textContent='Copy'},1400)};
+    try{navigator.clipboard.writeText(txt).then(done,function(){b.textContent='—'})}catch(e){b.textContent='—'}
+  })});
+})();
+</script>
+</body>
+</html>
